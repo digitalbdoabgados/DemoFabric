@@ -1,0 +1,124 @@
+table Proyectos
+	lineageTag: 96b53321-a833-47e3-9a4a-6fdf4f5530ba
+
+	column IDClienteProyecto
+		dataType: int64
+		formatString: 0
+		lineageTag: d6cbd936-61ac-4e11-a40c-ddf7f7bf0ba1
+		summarizeBy: none
+		sourceColumn: IDClienteProyecto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: e44eb7a9-54ae-447b-b7c4-f5521bbeea05
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proyecto
+		dataType: string
+		lineageTag: 3aeebf22-1261-451c-a0a3-e163df5f49a0
+		summarizeBy: none
+		sourceColumn: Proyecto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Descripcion
+		dataType: string
+		lineageTag: 764790f2-6014-4dcb-b830-6f511e41aba3
+		summarizeBy: none
+		sourceColumn: Descripcion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 3e5ed2a5-3da1-40f2-bf1a-0de33b750009
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column PeriodoInicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4ae1bd85-d018-41c2-94a7-83305137fd1e
+		summarizeBy: none
+		sourceColumn: PeriodoInicio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column PeriodoFin
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 02c6f23c-e8ac-44a4-9b56-346e8800af54
+		summarizeBy: none
+		sourceColumn: PeriodoFin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Entorno
+		dataType: string
+		lineageTag: 7a6f5e61-063d-4619-a13e-b856da6eecf6
+		summarizeBy: none
+		sourceColumn: Entorno
+
+		annotation SummarizationSetBy = Automatic
+
+	column Programacion
+		dataType: string
+		lineageTag: 7d76c6f5-a1b1-46c0-9bcc-78bb274e058b
+		summarizeBy: none
+		sourceColumn: Programacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ventana
+		dataType: string
+		lineageTag: 14acaca7-363b-4b66-8f76-b98d6f8d33f6
+		summarizeBy: none
+		sourceColumn: Ventana
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaModif
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 420e0417-651b-4890-8255-3d1c9386c703
+		summarizeBy: none
+		sourceColumn: FechaModif
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodeCP
+		dataType: string
+		lineageTag: e2ce0b61-199f-4e05-bafe-74b265772ddf
+		summarizeBy: none
+		sourceColumn: CodeCP
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Proyectos = m
+		mode: import
+		queryGroup: 'Origen datos'
+		source =
+				let
+				    Origen = Sql.Database("srvdigital.database.windows.net", "BDControlDigital"),
+				    act_ClientesProyectos = Origen{[Schema="act",Item="ClientesProyectos"]}[Data],
+				    #"Tipo cambiado" = Table.TransformColumnTypes(act_ClientesProyectos,{{"PeriodoInicio", type date}, {"PeriodoFin", type date}, {"FechaModif", type datetime}}),
+				    #"Personalizada agregada" = Table.AddColumn(#"Tipo cambiado", "CodeCP", each [Cliente] & "-" & [Proyecto]),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Personalizada agregada",{{"CodeCP", type text}})
+				in
+				    #"Tipo cambiado1"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

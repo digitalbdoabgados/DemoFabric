@@ -1,0 +1,26 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup 'Origen datos'
+
+	annotation PBI_QueryGroupOrder = 0
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["MEDIDAS","CONFIGURACION","Actividades","Proyectos"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop"]
+
+ref table MEDIDAS
+ref table CONFIGURACION
+ref table Calendario
+ref table Actividades
+ref table Proyectos
+
+ref cultureInfo es-ES
+

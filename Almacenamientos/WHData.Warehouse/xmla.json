@@ -1,0 +1,1004 @@
+{
+  "name": "{{Dataset_Name}}",
+  "compatibilityLevel": 1604,
+  "model": {
+    "name": "{{Dataset_Name}}",
+    "culture": "en-US",
+    "collation": "Latin1_General_100_BIN2_UTF8",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "configuracion",
+        "sourceLineageTag": "[Config].[configuracion]",
+        "columns": [
+          {
+            "name": "CLIENT_ID",
+            "dataType": "string",
+            "sourceColumn": "CLIENT_ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "CLIENT_ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "CLIENT_SECRET",
+            "dataType": "string",
+            "sourceColumn": "CLIENT_SECRET",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "CLIENT_SECRET",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "TENANT_ID",
+            "dataType": "string",
+            "sourceColumn": "TENANT_ID",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "TENANT_ID",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "ENVIRONMENT",
+            "dataType": "string",
+            "sourceColumn": "ENVIRONMENT",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "ENVIRONMENT",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "BC_SCOPE",
+            "dataType": "string",
+            "sourceColumn": "BC_SCOPE",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "BC_SCOPE",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "REQUEST_TIMEOUT",
+            "dataType": "int64",
+            "sourceColumn": "REQUEST_TIMEOUT",
+            "formatString": "0",
+            "sourceProviderType": "int",
+            "sourceLineageTag": "REQUEST_TIMEOUT",
+            "summarizeBy": "sum",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "FECHA_CREACION",
+            "dataType": "dateTime",
+            "sourceColumn": "FECHA_CREACION",
+            "formatString": "General Date",
+            "sourceProviderType": "datetime2",
+            "sourceLineageTag": "FECHA_CREACION",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "configuracion",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "Config"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "Vendedores",
+        "sourceLineageTag": "[dbo].[Vendedores]",
+        "columns": [
+          {
+            "name": "@odata.etag",
+            "dataType": "string",
+            "sourceColumn": "@odata.etag",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "@odata.etag",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "id",
+            "dataType": "string",
+            "sourceColumn": "id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "number",
+            "dataType": "string",
+            "sourceColumn": "number",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "number",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "displayName",
+            "dataType": "string",
+            "sourceColumn": "displayName",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "displayName",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "addressLine1",
+            "dataType": "string",
+            "sourceColumn": "addressLine1",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "addressLine1",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "addressLine2",
+            "dataType": "string",
+            "sourceColumn": "addressLine2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "addressLine2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "city",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "state",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "country",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "postalCode",
+            "dataType": "string",
+            "sourceColumn": "postalCode",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "postalCode",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "phoneNumber",
+            "dataType": "string",
+            "sourceColumn": "phoneNumber",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "phoneNumber",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "email",
+            "dataType": "string",
+            "sourceColumn": "email",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "email",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "website",
+            "dataType": "string",
+            "sourceColumn": "website",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "website",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "taxRegistrationNumber",
+            "dataType": "string",
+            "sourceColumn": "taxRegistrationNumber",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "taxRegistrationNumber",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "currencyId",
+            "dataType": "string",
+            "sourceColumn": "currencyId",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "currencyId",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "currencyCode",
+            "dataType": "string",
+            "sourceColumn": "currencyCode",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "currencyCode",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "irs1099Code",
+            "dataType": "string",
+            "sourceColumn": "irs1099Code",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "irs1099Code",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "paymentTermsId",
+            "dataType": "string",
+            "sourceColumn": "paymentTermsId",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "paymentTermsId",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "paymentMethodId",
+            "dataType": "string",
+            "sourceColumn": "paymentMethodId",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "paymentMethodId",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "taxLiable",
+            "dataType": "string",
+            "sourceColumn": "taxLiable",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "taxLiable",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "blocked",
+            "dataType": "string",
+            "sourceColumn": "blocked",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "blocked",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "balance",
+            "dataType": "string",
+            "sourceColumn": "balance",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "balance",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "lastModifiedDateTime",
+            "dataType": "string",
+            "sourceColumn": "lastModifiedDateTime",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "lastModifiedDateTime",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "empresa",
+            "dataType": "string",
+            "sourceColumn": "empresa",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "empresa",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "entorno",
+            "dataType": "string",
+            "sourceColumn": "entorno",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "entorno",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "grupo",
+            "dataType": "string",
+            "sourceColumn": "grupo",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "grupo",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "Vendedores",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      },
+      {
+        "name": "clientes",
+        "sourceLineageTag": "[dbo].[clientes]",
+        "columns": [
+          {
+            "name": "@odata.etag",
+            "dataType": "string",
+            "sourceColumn": "@odata.etag",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "@odata.etag",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "id",
+            "dataType": "string",
+            "sourceColumn": "id",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "number",
+            "dataType": "string",
+            "sourceColumn": "number",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "number",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "displayName",
+            "dataType": "string",
+            "sourceColumn": "displayName",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "displayName",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "type",
+            "dataType": "string",
+            "sourceColumn": "type",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "type",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "addressLine1",
+            "dataType": "string",
+            "sourceColumn": "addressLine1",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "addressLine1",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "addressLine2",
+            "dataType": "string",
+            "sourceColumn": "addressLine2",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "addressLine2",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "city",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "state",
+            "dataType": "string",
+            "sourceColumn": "state",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "state",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "country",
+            "dataType": "string",
+            "sourceColumn": "country",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "country",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "postalCode",
+            "dataType": "string",
+            "sourceColumn": "postalCode",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "postalCode",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "phoneNumber",
+            "dataType": "string",
+            "sourceColumn": "phoneNumber",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "phoneNumber",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "email",
+            "dataType": "string",
+            "sourceColumn": "email",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "email",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "website",
+            "dataType": "string",
+            "sourceColumn": "website",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "website",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "salespersonCode",
+            "dataType": "string",
+            "sourceColumn": "salespersonCode",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "salespersonCode",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "balanceDue",
+            "dataType": "string",
+            "sourceColumn": "balanceDue",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "balanceDue",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "creditLimit",
+            "dataType": "string",
+            "sourceColumn": "creditLimit",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "creditLimit",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "taxLiable",
+            "dataType": "string",
+            "sourceColumn": "taxLiable",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "taxLiable",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "taxAreaId",
+            "dataType": "string",
+            "sourceColumn": "taxAreaId",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "taxAreaId",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "taxAreaDisplayName",
+            "dataType": "string",
+            "sourceColumn": "taxAreaDisplayName",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "taxAreaDisplayName",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "taxRegistrationNumber",
+            "dataType": "string",
+            "sourceColumn": "taxRegistrationNumber",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "taxRegistrationNumber",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "currencyId",
+            "dataType": "string",
+            "sourceColumn": "currencyId",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "currencyId",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "currencyCode",
+            "dataType": "string",
+            "sourceColumn": "currencyCode",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "currencyCode",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "paymentTermsId",
+            "dataType": "string",
+            "sourceColumn": "paymentTermsId",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "paymentTermsId",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "shipmentMethodId",
+            "dataType": "string",
+            "sourceColumn": "shipmentMethodId",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "shipmentMethodId",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "paymentMethodId",
+            "dataType": "string",
+            "sourceColumn": "paymentMethodId",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "paymentMethodId",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "blocked",
+            "dataType": "string",
+            "sourceColumn": "blocked",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "blocked",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "lastModifiedDateTime",
+            "dataType": "string",
+            "sourceColumn": "lastModifiedDateTime",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "lastModifiedDateTime",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "empresa",
+            "dataType": "string",
+            "sourceColumn": "empresa",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "empresa",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "entorno",
+            "dataType": "string",
+            "sourceColumn": "entorno",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "entorno",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "grupo",
+            "dataType": "string",
+            "sourceColumn": "grupo",
+            "sourceProviderType": "varchar",
+            "sourceLineageTag": "grupo",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "{{Partition_Name}}",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "clientes",
+              "expressionSource": "DatabaseQuery",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "annotations": [
+          {
+            "name": "IsTableInBiModel",
+            "value": "False"
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DatabaseQuery",
+        "kind": "m",
+        "expression": "let\n    database = {{TDS_Endpoint}}\nin\n    database\n"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "SourceLineageTagType",
+        "value": "DatabaseFullyQualifiedName"
+      }
+    ]
+  }
+}

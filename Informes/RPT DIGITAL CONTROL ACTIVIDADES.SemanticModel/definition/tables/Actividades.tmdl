@@ -1,0 +1,171 @@
+table Actividades
+	lineageTag: 7f22e7ac-f8dc-4fdf-981e-626b330b107d
+
+	column IDActividad
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d23f340-35a7-4eec-9ea3-12a897b99fd7
+		summarizeBy: none
+		sourceColumn: IDActividad
+
+		annotation SummarizationSetBy = User
+
+	column Cliente
+		dataType: string
+		lineageTag: edd3bb3c-b792-4398-b71b-54afa4db606a
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proyecto
+		dataType: string
+		lineageTag: 789acd6f-2d06-4f30-92c6-a976ec99b52a
+		summarizeBy: none
+		sourceColumn: Proyecto
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipoActividad
+		dataType: string
+		lineageTag: 11857bba-2617-4916-80b1-6876889fa580
+		summarizeBy: none
+		sourceColumn: TipoActividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Actividad
+		dataType: string
+		lineageTag: e93c68a5-7449-4cc5-bb72-593984550137
+		summarizeBy: none
+		sourceColumn: Actividad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Comentario
+		dataType: string
+		lineageTag: 7fe367aa-f0ef-4943-a369-b4ee7b68989b
+		summarizeBy: none
+		sourceColumn: Comentario
+
+		annotation SummarizationSetBy = Automatic
+
+	column FHInicio
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b4ca1b58-0b5f-41dc-b075-5468617d257f
+		summarizeBy: none
+		sourceColumn: FHInicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column FHFin
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8cbe8f6f-44b3-4a64-9d3c-1f8ff2f4840d
+		summarizeBy: none
+		sourceColumn: FHFin
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estado
+		dataType: string
+		lineageTag: 28844a80-a7e1-4002-a42b-43a4bebbe59b
+		summarizeBy: none
+		sourceColumn: Estado
+
+		annotation SummarizationSetBy = Automatic
+
+	column Resultado
+		dataType: string
+		lineageTag: dedf5c74-5aa5-4c4d-acf8-b1e066b5f6f3
+		summarizeBy: none
+		sourceColumn: Resultado
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaModif
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a94f31b2-4b34-4340-8b0c-639689faa4e2
+		summarizeBy: none
+		sourceColumn: FechaModif
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaActividad
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: b08693a0-b75b-42ab-a083-b20eb3e9cd62
+		summarizeBy: none
+		sourceColumn: FechaActividad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Buscador = Actividades[Cliente] & Actividades[Proyecto] & Actividades[TipoActividad] & Actividades[Actividad] & Actividades[Comentario] & Actividades[Estado] & Actividades[Resultado]
+		lineageTag: 4be939fd-1976-42f1-a984-8aab28ff9e6d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column CodeCP
+		dataType: string
+		lineageTag: ea94e1c6-7e20-4165-81bf-4098d4aa8331
+		summarizeBy: none
+		sourceColumn: CodeCP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minutos
+		dataType: double
+		lineageTag: ca4c07d9-4139-4904-8083-983628e9ed7b
+		summarizeBy: sum
+		sourceColumn: Minutos
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Hora
+		dataType: string
+		lineageTag: e3fe4cc9-18ab-4eea-8a2d-2126fb7d945b
+		summarizeBy: none
+		sourceColumn: Hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column Franja
+		dataType: string
+		lineageTag: 180be72e-9b78-4635-ab43-b3381f81df5f
+		summarizeBy: none
+		sourceColumn: Franja
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Actividades = m
+		mode: import
+		queryGroup: 'Origen datos'
+		source =
+				let
+				    Origen = Sql.Database("srvdigital.database.windows.net", "BDControlDigital"),
+				    act_Actividades = Origen{[Schema="act",Item="Actividades"]}[Data],
+				    #"Columna duplicada" = Table.DuplicateColumn(act_Actividades, "FHInicio", "FechaActividad"),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(#"Columna duplicada",{{"FechaActividad", type date}}),
+				    #"Valor reemplazado" = Table.ReplaceValue(#"Tipo cambiado","","SD",Replacer.ReplaceValue,{"Resultado"}),
+				    #"Personalizada agregada" = Table.AddColumn(#"Valor reemplazado", "CodeCP", each [Cliente] & "-" & [Proyecto]),
+				    #"Personalizada agregada1" = Table.AddColumn(#"Personalizada agregada", "Minutos", each Duration.TotalMinutes([FHFin] - [FHInicio])),
+				    #"Tipo cambiado1" = Table.TransformColumnTypes(#"Personalizada agregada1",{{"Minutos", type number}}),
+				    #"Personalizada agregada2" = Table.AddColumn(#"Tipo cambiado1", "Hora", each Text.End("00" & Number.ToText(Time.Hour([FHInicio])),2)),
+				    #"Personalizada agregada3" = Table.AddColumn(#"Personalizada agregada2", "Franja", each if [Hora] >= "00" and [Hora] < "08" then "Madrugada"
+				else if [Hora] >= "08" and [Hora] < "14" then "Mañana"
+				else if [Hora] >= "14" and [Hora] < "20" then "Tarde"
+				else "Noche")
+				in
+				    #"Personalizada agregada3"
+
+	annotation PBI_NavigationStepName = Navegación
+
+	annotation PBI_ResultType = Table
+

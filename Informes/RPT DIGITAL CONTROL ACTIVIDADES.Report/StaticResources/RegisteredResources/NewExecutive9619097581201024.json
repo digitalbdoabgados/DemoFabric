@@ -1,0 +1,17 @@
+{
+  "name": "NewExecutive",
+  "dataColors": [
+    "#0388C1",
+    "#37A794",
+    "#8B3D88",
+    "#FD0212",
+    "#0D9EC6",
+    "#FDAE2F",
+    "#08FA10",
+    "#F4FB1A"
+  ],
+  "tableAccent": "#3257A8",
+  "maximum": "#3257A8",
+  "center": "#DD6B7F",
+  "minimum": "#D1DBF1"
+}

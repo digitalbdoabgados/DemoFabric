@@ -1,0 +1,89 @@
+table CONFIGURACION
+	lineageTag: 5ac3a77b-d0af-4194-b476-f9e8739a671a
+
+	measure 'Report Version' = "BDO DATA. Versión JUNIO 2026"
+		displayFolder: Generales
+		lineageTag: 7f89c43b-27c5-42d8-bd68-549109487a01
+
+	measure 'User PBI' = USERPRINCIPALNAME()
+		displayFolder: Generales
+		lineageTag: dae32e0a-6762-415a-ad4e-64c393260f99
+
+	measure 'Update date' = now()
+		formatString: General Date
+		displayFolder: Generales
+		lineageTag: 1e67a0b0-0e90-4a9d-b5f9-ca707003e7ac
+
+	measure 'Last data processing' = ```
+			"General"
+			--var resultado = IF(max(GLB_PIPELINE[Estado])="TERMINADA", "OK ", "ERROR ")
+			--var periodo = format(max(GLB_PIPELINE[FHoraIni]),"dd/mm/yyyy  hh:mm") & " - " & format(max(GLB_PIPELINE[FHoraFin]),"hh:mm") 
+			--var salida = resultado & ". " & periodo
+			--RETURN
+			--    salida
+			```
+		displayFolder: Generales
+		lineageTag: 6597dcf7-7621-4e18-bc11-bc15ab91bfd9
+
+	measure 'Inicio calendario' =
+			
+			var min1 = min(Actividades[FechaActividad])
+			var min2 = NOW()
+			var min_salida = min(min1,min2)
+			RETURN
+			    min_salida
+		formatString: General Date
+		displayFolder: Calendario
+		lineageTag: 3dd3c0cb-0d66-4a49-9bcb-5ce720257653
+
+	measure 'Fin calendario' =
+			
+			var f1 = NOW()
+			var f2 = MAX(Actividades[FechaActividad])
+			var f3 = now()
+			var sal1 = if(f1> f2, f1,f2)
+			var sal2 = if(f3>sal1,f3,sal1)
+			var sal3 = if (NOW()>sal2, NOW(),sal2)
+			return
+			    sal3
+		formatString: General Date
+		displayFolder: Calendario
+		lineageTag: 7d37b9ae-e6a7-40a9-9c55-697ccdf69a0d
+
+	measure 'Nr Fechas' = COUNTROWS(Calendario)
+		formatString: 0
+		displayFolder: Calendario
+		lineageTag: 76fdfbb4-f45b-41f6-9602-39d19647a5c6
+
+	measure 'Info periodo datos' = "Periodo: " & [Periodo datos]
+		displayFolder: Calendario
+		lineageTag: 999dbd93-7cb7-4f50-a56d-7952c0bcc842
+
+	measure 'Periodo datos' = FORMAT(min(Calendario[Fecha]),"dd/mm/yyyy") & " - " & FORMAT(max(Calendario[Fecha]),"dd/mm/yyyy")
+		displayFolder: Calendario
+		lineageTag: 4d210925-71e3-4ff2-9440-a4511d83664e
+
+	measure AccesoInforme = ```
+			
+			var permiso = "SI" -- COALESCE(CALCULATE(max(SEG_UA_Informes[Codigo]), SEG_UA_Informes[Codigo] = "BDO-RPT-MDL"),"NO")
+			var salida = if(permiso = "NO", "ACCESO NO PERMITIDO", "Inicio") 
+			RETURN
+			    salida
+			```
+		displayFolder: Generales
+		lineageTag: e3e9d6d9-37d7-43ee-887b-25a1835dcc2c
+
+	partition CONFIGURACION = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+
