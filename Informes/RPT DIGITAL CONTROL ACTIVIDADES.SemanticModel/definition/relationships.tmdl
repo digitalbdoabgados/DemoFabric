@@ -1,0 +1,10 @@
+relationship 92554543-afdb-0f68-a14a-72a7be77564e
+	fromColumn: Actividades.FechaActividad
+	toColumn: Calendario.Fecha
+
+relationship 623645bd-bbb6-d57b-5e87-7eb7d9c6235b
+	crossFilteringBehavior: bothDirections
+	securityFilteringBehavior: bothDirections
+	fromColumn: Actividades.CodeCP
+	toColumn: Proyectos.CodeCP
+

@@ -1,0 +1,64 @@
+table MEDIDAS
+	lineageTag: ed3196ae-80d1-4937-8300-767db60f96e0
+
+	measure '% Errores' = ```
+			DIVIDE([Nr Errores], [Nr Actividades], 0) 
+			```
+		formatString: 0.00\ %;-0.00\ %;0.00\ %
+		displayFolder: Datos
+		lineageTag: 05175089-1614-42ec-998b-a4b2278ffba5
+
+	measure 'Nr Actividades' = COUNTROWS(Actividades)
+		formatString: 0
+		displayFolder: Datos
+		lineageTag: 530a93cc-b74c-496b-875c-dbc8eb32b75f
+
+	measure 'Nr Errores' = COALESCE(CALCULATE([Nr Actividades], Actividades[Resultado] = "ERROR"),0)
+		formatString: #,0
+		displayFolder: Datos
+		lineageTag: 9706f178-6486-4c23-b85f-e0a3943d38fa
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Nr Errores 24h' = COALESCE(CALCULATE([Nr Errores], DATEDIFF(Actividades[FHFin],NOW(),HOUR) < 24),0)
+		formatString: 0
+		displayFolder: Datos
+		lineageTag: d7cdc8f7-b79c-46b4-9217-74880b2add36
+
+	measure 'Nr Actv. 24h' = COALESCE(CALCULATE([Nr Actividades], DATEDIFF(Actividades[FHFin],NOW(),HOUR) < 24),0)
+		formatString: 0
+		displayFolder: Datos
+		lineageTag: 5972ce39-2218-4dd0-8e09-c3d7a471f5d4
+
+	measure Minutos = sum(Actividades[Minutos])
+		formatString: #,0.00
+		displayFolder: Datos
+		lineageTag: 944239ce-787c-455d-b1a9-d5346b71d5a5
+
+	measure 'Nr Actividades No OK 24H' = ```
+			
+			CALCULATE(
+			    COUNTROWS('Actividades'),
+			    'Actividades'[Resultado] <> "OK",
+			    'Actividades'[FechaModif] >= NOW() - 1
+			)+0
+			
+			```
+		formatString: 0
+		displayFolder: Datos
+		lineageTag: f57b5bd4-0467-4163-955c-bef24eb12310
+
+	partition MEDIDAS = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navegación
+

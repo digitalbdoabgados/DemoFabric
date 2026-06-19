@@ -1,0 +1,106 @@
+table Calendario
+	lineageTag: a88ae228-b202-4f8f-9049-fa27ff04f45b
+	dataCategory: Time
+
+	column Fecha
+		isKey
+		formatString: Short Date
+		lineageTag: 9463fd5a-5ad5-4d9b-b638-69af4e016ec2
+		summarizeBy: none
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Año = FORMAT(Calendario[Fecha],"yyyy")
+		lineageTag: a83b5256-1d97-4a50-bd88-d25124712dd7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Fiscal' = ```
+			
+			var afis = if(MONTH(Calendario[Fecha])>=9,YEAR(Calendario[Fecha]) + 1, year(Calendario[Fecha]) )
+			var ctrfh = if(MONTH(now())>=9,YEAR(now()) + 1, year(now()) )
+			var salida = "FY " & FORMAT(afis,"0") & if(ctrfh = afis, " (*)", "")
+			
+			RETURN
+			    salida
+			
+			```
+		dataType: string
+		lineageTag: 6b19070e-c136-4e3b-a21b-6d398756485c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Periodo Fiscal' =
+			
+			var afis = if(MONTH(Calendario[Fecha])>=9,YEAR(Calendario[Fecha]) + 1, year(Calendario[Fecha]) )
+			var salida ="01/09/" & FORMAT(afis-1,"0") &  " - 31/08/" &  FORMAT(afis,"0")
+			RETURN
+			    salida
+		lineageTag: c8781380-d462-4f94-8d68-980987d38154
+		summarizeBy: none
+		sortByColumn: 'Año Fiscal'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Mes' = UPPER(FORMAT(Calendario[Fecha],"yyyy-mmm"))
+		lineageTag: 1656e331-9601-4284-addd-6c824efea6c7
+		summarizeBy: none
+		sortByColumn: 'Año Mes Num'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Mes Num' = UPPER(FORMAT(Calendario[Fecha],"yyyy-mm"))
+		lineageTag: 209dc52d-9832-4509-90b8-06f5b2c19a8f
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Trimestre' = FORMAT(Calendario[Fecha],"yyyy") & "-T" & FORMAT(Calendario[Fecha],"q")
+		lineageTag: 58073594-343a-4bab-be4d-e9b9f4a5e8ff
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Año Fiscal Actual' =
+			
+			var afis = if(MONTH(Calendario[Fecha])>=9,YEAR(Calendario[Fecha]) + 1, year(Calendario[Fecha]) )
+			var ctrfh = if(MONTH(now())>=9,YEAR(now()) + 1, year(now()) )
+			var salida = if(ctrfh = afis, "SI", "NO")
+			RETURN
+			    salida
+		lineageTag: 68bcce86-23df-4f15-80c8-d1054b84d87d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semana = "Lun " & UPPER(format(Calendario[Fecha]-  WEEKDAY(Calendario[Fecha],2)+1, "dd/mmm"))
+		lineageTag: 156f6744-6e93-41e2-883a-95eee2d14c8c
+		summarizeBy: none
+		sortByColumn: SemanaOrd
+
+		annotation SummarizationSetBy = Automatic
+
+	column SemanaOrd = format(Calendario[Fecha]-  WEEKDAY(Calendario[Fecha],2)+1, "yyyymmdd")
+		isHidden
+		lineageTag: 60af4d45-817c-4571-88a2-e6472fc2d6f2
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column BloqueDias = if(DATEDIFF(Calendario[Fecha], NOW(),DAY) < 5, "Últimos 5 días", if(DATEDIFF(Calendario[Fecha], NOW(),DAY) < 15, "Últimos 15 días", "Resto de días"))
+		lineageTag: 013446f3-11cd-46e3-97a2-0ffb4dcae970
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source = CALENDAR([Inicio calendario],[Fin calendario])
+
+	annotation PBI_Id = 4f77a0f6650448f9b1d179d8bd65b121
+

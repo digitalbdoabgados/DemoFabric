@@ -1,0 +1,33 @@
+{
+  "formatVersion": "202502",
+  "computeEngineSettings": {
+    "allowModernEvaluationEngine": true
+  },
+  "name": "Dataflow",
+  "queryGroups": [],
+  "documentLocale": "es-ES",
+  "queriesMetadata": {
+    "clientes": {
+      "queryId": "7ec91253-0f21-4612-b5a1-80df0a9ee94e",
+      "queryName": "clientes"
+    },
+    "clientes_DataDestination": {
+      "queryId": "33f09d81-88ea-4418-98df-d948b939924d",
+      "queryName": "clientes_DataDestination",
+      "isHidden": true,
+      "loadEnabled": false
+    }
+  },
+  "connections": [
+    {
+      "path": "Lakehouse",
+      "kind": "Lakehouse",
+      "connectionId": "{\"ClusterId\":\"47a25aaa-e181-42c1-85ba-3408d4011946\",\"DatasourceId\":\"4105a2db-6270-4f5a-bd72-9ddc26a7a6e3\"}"
+    },
+    {
+      "path": "Warehouse",
+      "kind": "Warehouse",
+      "connectionId": "{\"ClusterId\":\"47a25aaa-e181-42c1-85ba-3408d4011946\",\"DatasourceId\":\"9ff5594b-7e98-48ad-af90-14d6498ec3c3\"}"
+    }
+  ]
+}

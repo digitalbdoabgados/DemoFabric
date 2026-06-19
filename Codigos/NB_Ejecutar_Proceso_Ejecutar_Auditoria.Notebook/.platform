@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Notebook",
+    "displayName": "NB_Ejecutar_Proceso_Ejecutar_Auditoria"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6a147b4b-0313-9a67-46d3-7fb6a1c16f86"
+  }
+}
